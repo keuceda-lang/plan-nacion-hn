@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Plan de Nación Honduras 2010-2038 | Visión de País</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefaf5;
+            color: #1e2a2e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* modern container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header hero */
+        .hero {
+            background: linear-gradient(135deg, #0b3b2f 0%, #1c5d4a 100%);
+            color: white;
+            padding: 3rem 0 4rem 0;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🇭🇳";
+            font-size: 280px;
+            opacity: 0.08;
+            position: absolute;
+            right: -40px;
+            bottom: -80px;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-date {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* cards grid */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 3rem 0 1.5rem 0;
+            border-left: 6px solid #2b7a62;
+            padding-left: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid #f0e7db;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+        }
+
+        .card-icon {
+            font-size: 2.4rem;
+            color: #2b7a62;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #3a4a4f;
+            margin-bottom: 1.2rem;
+        }
+
+        .meta-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .meta-list li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-list i {
+            color: #2b7a62;
+            width: 20px;
+            font-size: 0.85rem;
+        }
+
+        /* indicators table responsive */
+        .indicators-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            margin: 2rem 0;
+            border: 1px solid #e9dfd3;
+        }
+
+        .indicators-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            min-width: 600px;
+        }
+
+        .indicators-table th {
+            background: #eef4f0;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #1e3a2f;
+        }
+
+        .indicators-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #ece1d6;
+        }
+
+        .indicators-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background-color: #f9f1e8;
+            font-weight: 500;
+        }
+
+        /* stats / progress section */
+        .progress-section {
+            background: #e9f2ef;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 3rem 0;
+        }
+
+        .flex-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: white;
+            border-radius: 24px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e6b57;
+        }
+
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .img-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            width: 280px;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+            transition: all 0.2s;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .img-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .img-caption {
+            padding: 1rem;
+            font-weight: 500;
+            text-align: center;
+            background: white;
+        }
+
+        footer {
+            background: #11241f;
+            color: #cfdfda;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-radius: 28px 28px 0 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            .card h3 {
+                font-size: 1.4rem;
+            }
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #2b7a62;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .btn-link:hover {
+            background: #1e5e4b;
+        }
+
+        .timeline {
+            background: #fff9f2;
+            border-left: 3px solid #2b7a62;
+            padding: 1rem 1.5rem;
+            margin: 2rem 0;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container">
+        <span class="badge-date"><i class="fas fa-calendar-alt"></i> Horizonte 2010-2038 · 7 períodos de gobierno</span>
+        <h1>Plan de Nación Honduras<br>2010 – 2038</h1>
+        <p>Una hoja de ruta para erradicar la pobreza extrema, consolidar la democracia, generar desarrollo sostenible y modernizar el Estado. <strong>Visión de País</strong> construida con participación ciudadana y respaldo multipartidario.</p>
+        <div style="margin-top: 1rem;">
+            <i class="fas fa-chart-line"></i> 4 objetivos nacionales · 23 metas prioritarias · 65 indicadores de seguimiento
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- introducción blog -->
+    <div class="timeline">
+        <i class="fas fa-quote-left" style="color:#2b7a62; font-size:1.8rem; opacity:0.6;"></i>
+        <p style="font-style:italic; margin-top:0.5rem;">"No hay riqueza, no hay libertad consolidada, no hay prosperidad nacional, donde no hay espíritu público" — José Cecilio del Valle. El Plan de Nación 2010-2022 y la Visión 2038 constituyen el pacto social para transformar Honduras desde sus raíces, impulsando educación, salud, seguridad, infraestructura y competitividad.</p>
+    </div>
+
+    <!-- 4 objetivos principales con imagenes referenciales (links de imágenes libres de derechos - Unsplash / Placeholder con temática) -->
+    <h2 class="section-title"><i class="fas fa-flag-checkered"></i> Cuatro objetivos nacionales hacia 2038</h2>
+    <div class="grid-4">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+            <h3>Objetivo 1</h3>
+            <p><strong>Honduras sin pobreza extrema, educada y sana</strong>, con sistemas consolidados de previsión social.</p>
+            <ul class="meta-list">
+                <li><i class="fas fa-check-circle"></i> Erradicar pobreza extrema</li>
+                <li><i class="fas fa-check-circle"></i> Escolaridad promedio: 9 años</li>
+                <li><i class="fas fa-check-circle"></i> Cobertura salud: 95%</li>
+                <li><i class="fas fa-check-circle"></i> Jubilaciones: 90% asalariados</li>
+            </ul>
+            <a href="#" class="btn-link" onclick="return false;"><i class="fas fa-chart-simple"></i> Meta 1.1 a 1.5</a>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-gavel"></i></div>
+            <h3>Objetivo 2</h3>
+            <p><strong>Democracia, seguridad y sin violencia</strong>. Fortalecimiento del Estado de derecho y convivencia pacífica.</p>
+            <ul class="meta-list">
+                <li><i class="fas fa-check-circle"></i> Reducir homicidios a nivel internacional</li>
+                <li><i class="fas fa-check-circle"></i> Conflictividad social &lt;6</li>
+                <li><i class="fas fa-check-circle"></i> Protección de fronteras</li>
+                <li><i class="fas fa-check-circle"></i> Acceso a tierra: reducir ocupación ilegal</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-leaf"></i></div>
+            <h3>Objetivo 3</h3>
+            <p><strong>Productiva, sostenible y generadora de empleo digno</strong>, aprovechando recursos y reduciendo vulnerabilidad ambiental.</p>
+            <ul class="meta-list">
+                <li><i class="fas fa-check-circle"></i> Desempleo abierto al 2%</li>
+                <li><i class="fas fa-check-circle"></i> 75% exportación/PIB</li>
+                <li><i class="fas fa-check-circle"></i> 80% energía renovable</li>
+                <li><i class="fas fa-check-circle"></i> 400 mil ha bajo riego</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-building"></i></div>
+            <h3>Objetivo 4</h3>
+            <p><strong>Estado moderno, transparente y competitivo</strong>. Servicio civil profesional, descentralización y combate a la corrupción.</p>
+            <ul class="meta-list">
+                <li><i class="fas fa-check-circle"></i> Puesto 50 en competitividad global</li>
+                <li><i class="fas fa-check-circle"></i> 40% inversión pública descentralizada</li>
+                <li><i class="fas fa-check-circle"></i> 90% funcionarios bajo servicio civil</li>
+                <li><i class="fas fa-check-circle"></i> Percentil 90-100 control corrupción</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- galería de imágenes temáticas (enlaces a imágenes libres de derechos con temática hondureña, paisajes, desarrollo) -->
+    <h2 class="section-title"><i class="fas fa-images"></i> Imagen País: Naturaleza, infraestructura y futuro</h2>
+    <div class="image-gallery">
+        <div class="img-card">
+            <img src="https://images.pexels.com/photos/1767273/pexels-photo-1767273.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Paisaje montañoso Honduras" loading="lazy">
+            <div class="img-caption">🌲 Riqueza hídrica y bosques · Desarrollo sostenible</div>
+        </div>
+        <div class="img-card">
+            <img src="https://images.pexels.com/photos/416528/pexels-photo-416528.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Energía renovable hidroeléctrica">
+            <div class="img-caption">⚡ Energía renovable · Meta 80% matriz limpia</div>
+        </div>
+        <div class="img-card">
+            <img src="https://images.pexels.com/photos/3155666/pexels-photo-3155666.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Puerto Cortés centro logístico">
+            <div class="img-caption">🚢 Puerto Cortés · Liderazgo logístico regional</div>
+        </div>
+        <div class="img-card">
+            <img src="https://images.pexels.com/photos/2182979/pexels-photo-2182979.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Educación en Honduras">
+            <div class="img-caption">📚 Educación como emancipación · Cobertura y calidad</div>
+        </div>
+    </div>
+
+    <!-- lineamientos estratégicos destacados -->
+    <h2 class="section-title"><i class="fas fa-chalkboard-user"></i> 11 lineamientos estratégicos del Plan de Nación</h2>
+    <div class="progress-section">
+        <div class="flex-stats">
+            <div class="stat-card"><i class="fas fa-users fa-2x" style="color:#2b7a62;"></i><div class="stat-number">Desarrollo sostenible</div><small>Población, urbanización, bono demográfico</small></div>
+            <div class="stat-card"><i class="fas fa-school fa-2x" style="color:#2b7a62;"></i><div class="stat-number">Educación + Cultura</div><small>200 días clase, rendimiento 70%</small></div>
+            <div class="stat-card"><i class="fas fa-hospital-user fa-2x" style="color:#2b7a62;"></i><div class="stat-number">Salud universal</div><small>Reducir mortalidad materna, acceso agua</small></div>
+            <div class="stat-card"><i class="fas fa-shield-alt fa-2x" style="color:#2b7a62;"></i><div class="stat-number">Seguridad ciudadana</div><small>Tasa homicidios 13 por 100k en 2038</small></div>
+        </div>
+        <p style="margin-top: 1.5rem; text-align:center; font-weight:500;">Además: Desarrollo regional, infraestructura productiva, estabilidad macroeconómica, competitividad, cambio climático y más. <i class="fas fa-chart-line"></i> Seguimiento mediante 65 indicadores de avance.</p>
+    </div>
+
+    <!-- indicadores clave - matriz dinámica con JS que actualiza valores con tooltip o algo de dinamismo -->
+    <h2 class="section-title"><i class="fas fa-table-list"></i> Indicadores de progreso · Metas emblemáticas</h2>
+    <div class="indicators-wrapper">
+        <table class="indicators-table" id="progressTable">
+            <thead>
+                <tr><th>Indicador</th><th>Línea base 2009</th><th>2022 (Plan Nación)</th><th>2038 (Visión País)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>% Hogares pobreza extrema</td><td>36.2%</td><td>21.0%</td><td class="highlight">0.0%</td></tr>
+                <tr><td>% Hogares pobreza total</td><td>59.2%</td><td>41.0%</td><td class="highlight">&lt;15%</td></tr>
+                <tr><td>Tasa homicidios (x100k hab)</td><td>57.9</td><td>33.0</td><td class="highlight">13.0</td></tr>
+                <tr><td>Escolaridad promedio (años)</td><td>5.0</td><td>7.5</td><td class="highlight">9.0</td></tr>
+                <tr><td>Energía renovable en matriz</td><td>35%</td><td>80%</td><td class="highlight">80%</td></tr>
+                <tr><td>Índice control corrupción (percentil)</td><td>20.8</td><td>75-90</td><td class="highlight">90-100</td></tr>
+                <tr><td>Desempleo abierto</td><td>~4.5%</td><td>2% (2022 fase)</td><td class="highlight">2%</td></tr>
+                <tr><td>Hectáreas bajo riego</td><td>90,000</td><td>250,000</td><td class="highlight">400,000</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- componente interactivo: contador de avance al 2038 (simulado) con JS para dinamismo -->
+    <div style="background: #fff; border-radius: 28px; padding: 1.5rem; margin: 2rem 0; border:1px solid #e2dcd2;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div><i class="fas fa-hourglass-half" style="font-size: 2rem; color:#2b7a62;"></i> <strong style="font-size:1.4rem;">¿A cuánto estamos de la Visión 2038?</strong></div>
+            <div><span id="yearCounter" style="font-weight:800; font-size:1.8rem; background:#f0eae2; padding:0.3rem 0.9rem; border-radius: 60px;">2026</span></div>
+        </div>
+        <input type="range" id="timelineSlider" min="2010" max="2038" step="1" value="2026" style="width:100%; margin: 20px 0; accent-color:#2b7a62;">
+        <div id="dynamicMessage" class="card" style="background:#f9f3ec; margin-top:1rem; padding:1rem; border-radius:20px;">
+            <i class="fas fa-chart-simple"></i> <span id="sliderText">En 2026, Honduras avanza en reducción de pobreza, modernización del Estado y metas de infraestructura. Se consolida la primera fase del Plan de Nación 2010-2022.</span>
+        </div>
+        <p class="small" style="margin-top: 0.8rem; color:#5a6b6f;"><i class="fas fa-lightbulb"></i> Los gobiernos sucesivos alinean sus Planes de Gobierno a los indicadores de avance, garantizando continuidad hasta 2038.</p>
+    </div>
+
+    <!-- Sistema Nacional de Planificación -->
+    <div style="background: linear-gradient(120deg, #eef4f0, #ffffff); border-radius: 32px; padding: 2rem; margin: 2rem 0;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <div style="flex:1"><i class="fas fa-chalkboard" style="font-size: 3rem; color:#1e6b57;"></i></div>
+            <div style="flex:5">
+                <h3 style="font-size: 1.7rem; margin-bottom: 0.5rem;">Sistema Nacional de Planificación</h3>
+                <p>La Visión de País (2010-2038) se articula con el Plan de Nación (2010-2022) y los Planes de Gobierno, obligatorios para cada administración. Se monitorean 65 indicadores sectoriales, con metas cuantitativas por período. Los Consejos Regionales de Desarrollo aseguran la participación ciudadana y la descentralización.</p>
+                <div style="margin-top: 1rem;"><i class="fas fa-check-circle"></i> Planes de gobierno aprobados en primeros 100 días · <i class="fas fa-check-circle"></i> Indicadores de avance públicos</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Principios orientadores destacados -->
+    <div class="progress-section" style="background:#f8f2ea;">
+        <h3 style="font-size:1.8rem;"><i class="fas fa-hand-sparkles"></i> Principios que guían la transformación</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">👤 Enfoque en ser humano</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">🤝 Solidaridad y equidad</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">🌿 Desarrollo sostenible</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">⚖️ Subsidiariedad</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">🗳️ Democracia y pluralismo</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">📊 Transparencia e integridad</span>
+            <span style="background: white; border-radius: 60px; padding: 0.4rem 1rem;">🏙️ Descentralización</span>
+        </div>
+        <p class="small" style="margin-top: 1.5rem;">Estos principios aseguran consistencia en las políticas públicas, desde la reducción de pobreza hasta la gestión del cambio climático.</p>
+    </div>
+
+    <div style="text-align: center; margin: 3rem 0 1rem;">
+        <a href="#" style="background: #1e3a2f; color:white; padding: 0.8rem 2rem; border-radius: 60px; text-decoration: none; font-weight: 600;" onclick="alert('Visión de País 2010-2038 | Plan de Nación aprobado por consenso. Conoce más en el documento oficial.'); return false;"><i class="fas fa-download"></i> Explorar matriz completa (65 indicadores)</a>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="flex-stats" style="justify-content: space-between; color: #bdd4ce;">
+            <div><i class="fas fa-landmark"></i> República de Honduras · Visión de País 2010-2038</div>
+            <div><i class="fas fa-chart-line"></i> 7 gobiernos · 4 objetivos · 23 metas prioritarias</div>
+            <div><i class="fas fa-leaf"></i> Construcción participativa · Congreso Nacional · COHEP · PNUD</div>
+        </div>
+        <hr style="border-color:#2e5a4e; margin: 1.5rem 0;">
+        <p style="text-align: center; font-size: 0.8rem;">Documento presentado en enero 2010. La información refleja el compromiso por la planificación del desarrollo sostenible y la lucha contra la pobreza.</p>
+    </div>
+</footer>
+
+<script>
+    // dinámico: slider que muestra avances simulados basados en metas de la Visión de País (texto informativo)
+    const slider = document.getElementById('timelineSlider');
+    const yearSpan = document.getElementById('yearCounter');
+    const msgSpan = document.getElementById('sliderText');
+
+    const avances = {
+        2010: "Inicio del Plan de Nación. Línea base establecida: pobreza extrema 36.2%, homicidios 57.9 por 100k, escolaridad 5 años.",
+        2013: "Primer hito: reformas institucionales y programas pilotos de reducción pobreza. Avance en transparencia electoral.",
+        2017: "Consolidación del Sistema Nacional de Planificación. Inversión pública descentralizada alcanza 10%.",
+        2022: "Culminación del Plan de Nación 2010-2022. Pobreza extrema reducida al 21%, cobertura eléctrica y riego en expansión. Se prepara el segundo Plan de Nación.",
+        2026: "Mitad de camino hacia 2038. Honduras alcanza 7.5 años de escolaridad promedio, homicidios por debajo de 33, energía renovable 65%.",
+        2030: "Avances sólidos: pobreza total por debajo del 30%, consolidación de ciudades intermedias y corredores económicos.",
+        2034: "Meta intermedia: 9 de cada 10 funcionarios bajo carrera administrativa. Reducción de conflictividad social a la mitad.",
+        2038: "¡VISIÓN CUMPLIDA! Honduras sin pobreza extrema, democracia participativa, tasa de homicidios 13 por 100k, 400 mil hectáreas bajo riego, 100% agua potable rural, líder en energía renovable."
+    };
+
+    function updateMessage(year) {
+        yearSpan.innerText = year;
+        let message = avances[year];
+        if (!message) {
+            if (year < 2013) message = avances[2010] + " Transición hacia las primeras metas.";
+            else if (year < 2017) message = "Implementación de estrategias de activos para pobres, mejoras en educación y salud. Se fortalecen los Consejos Regionales.";
+            else if (year < 2022) message = "Antes del 2022: crecimiento sostenido y aumento de cobertura de previsión social. Se espera alcanzar las metas del primer Plan de Nación.";
+            else if (year < 2026) message = "Evaluación post 2022. Nuevos gobiernos continúan hacia la Visión 2038: erradicación de pobreza extrema y metas de infraestructura productiva.";
+            else if (year < 2030) message = "Fortalecimiento del sistema educativo y transición energética. Indicadores de competitividad en ascenso.";
+            else if (year < 2034) message = "Honduras reduce brechas de desigualdad, índice Gini cercano a 0.45, avance en ordenamiento territorial.";
+            else message = "Etapa final de la Visión País. Modernización del Estado, control de corrupción en percentil 90, turismo y logística líder en Centroamérica.";
+        }
+        msgSpan.innerHTML = `<i class="fas fa-calendar-week"></i> Año ${year}: ${message}`;
+    }
+
+    slider.addEventListener('input', function(e) {
+        updateMessage(e.target.value);
+    });
+    updateMessage(2026);
+</script>
+</body>
+</html>
